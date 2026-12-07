@@ -1132,6 +1132,13 @@ function calculateScheduleStats(schedule) {
 
 // New function to check if a swap is valid
 function isValidSwap(schedule, personA, dayA, personB, dayB) {
+	// Prevent swapping on the same day or duplicating a person onto a day they already work
+    if (dayA === dayB) return false;
+    if (schedule[dayB]?.includes(personA) || schedule[dayA]?.includes(personB)) {
+        return false;
+    }
+
+	
     const year = parseInt(document.getElementById('yearSelect').value);
     const month = parseInt(document.getElementById('monthSelect').value);
     
